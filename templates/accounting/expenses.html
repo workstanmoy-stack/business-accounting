@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Expenses — Finance{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Header -->
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight">
+                Expenses
+            </h1>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Track business expenses and vendor bills.
+            </p>
+        </div>
+
+        <a
+            href="{% url 'create_expense' %}"
+            class="px-4 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800"
+        >
+            + Record Expense
+        </a>
+
+    </div>
+
+
+    <!-- Expense Card -->
+
+    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+
+        <!-- Filters -->
+
+        <form
+            method="GET"
+            class="p-4 border-b border-slate-200 flex flex-col md:flex-row gap-3"
+        >
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search expenses..."
+                class="flex-1 px-3 py-2.5 border border-slate-300 rounded-lg text-sm"
+            >
+
+            <select
+                name="status"
+                class="px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white"
+            >
+
+                <option value="">
+                    All statuses
+                </option>
+
+                <option
+                    value="unpaid"
+                    {% if status == "unpaid" %}selected{% endif %}
+                >
+                    Unpaid
+                </option>
+
+                <option
+                    value="paid"
+                    {% if status == "paid" %}selected{% endif %}
+                >
+                    Paid
+                </option>
+
+                <option
+                    value="cancelled"
+                    {% if status == "cancelled" %}selected{% endif %}
+                >
+                    Cancelled
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="px-4 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg"
+            >
+                Filter
+            </button>
+
+        </form>
+
+
+        {% if expenses %}
+
+        <!-- Table -->
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm">
+
+                <thead class="bg-slate-50 border-b border-slate-200">
+
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-500">
+
+                        <th class="px-6 py-3">
+                            Expense
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Vendor
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Category
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Date
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Status
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Amount
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    {% for expense in expenses %}
+
+                    <tr class="hover:bg-slate-50">
+
+                        <!-- Expense -->
+
+                        <td class="px-6 py-4">
+
+                            <p class="font-medium text-slate-900">
+                                {{ expense.expense_number }}
+                            </p>
+
+                            <p class="text-xs text-slate-500 mt-1">
+                                {{ expense.description }}
+                            </p>
+
+                        </td>
+
+
+                        <!-- Vendor -->
+
+                        <td class="px-6 py-4 text-slate-600">
+
+                            {% if expense.vendor %}
+                                {{ expense.vendor.name }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- Category -->
+
+                        <td class="px-6 py-4 text-slate-600">
+                            {{ expense.category.name }}
+                        </td>
+
+
+                        <!-- Date -->
+
+                        <td class="px-6 py-4 text-slate-500 whitespace-nowrap">
+                            {{ expense.expense_date|date:"d M Y" }}
+                        </td>
+
+
+                        <!-- Status -->
+
+                        <td class="px-6 py-4">
+
+                            {% if expense.status == "paid" %}
+
+                                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
+                                    Paid
+                                </span>
+
+                            {% elif expense.status == "cancelled" %}
+
+                                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                                    Cancelled
+                                </span>
+
+                            {% else %}
+
+                                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700">
+                                    Unpaid
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- Amount -->
+
+                        <td class="px-6 py-4 text-right font-semibold text-red-600 whitespace-nowrap">
+                            -₹{{ expense.amount }}
+                        </td>
+
+
+                        <!-- Actions -->
+
+                        <td class="px-6 py-4 text-right">
+
+                            <div class="flex justify-end items-center gap-3">
+
+                                {% if expense.status == "unpaid" %}
+
+                                <a
+                                    href="{% url 'record_expense_payment' expense.id %}"
+                                    class="text-sm font-medium text-emerald-600 hover:text-emerald-700"
+                                >
+                                    Pay
+                                </a>
+
+                                {% endif %}
+
+
+                                <a
+                                    href="{% url 'edit_expense' expense.id %}"
+                                    class="text-sm font-medium text-slate-600 hover:text-slate-900"
+                                >
+                                    Edit
+                                </a>
+
+
+                                <a
+                                    href="{% url 'delete_expense' expense.id %}"
+                                    class="text-sm font-medium text-red-600 hover:text-red-700"
+                                >
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <!-- Empty State -->
+
+        <div class="py-16 text-center">
+
+            <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xl">
+                ₹
+            </div>
+
+            <h3 class="font-semibold mt-4">
+                No expenses
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Start recording your business expenses.
+            </p>
+
+            <a
+                href="{% url 'create_expense' %}"
+                class="inline-block mt-5 px-4 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg"
+            >
+                Record Expense
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

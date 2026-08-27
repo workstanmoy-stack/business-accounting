@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Cash Flow — Finance{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <div>
+        <h1 class="text-2xl font-bold">
+            Cash Flow
+        </h1>
+
+        <p class="text-sm text-slate-500 mt-1">
+            Money entering and leaving your accounts.
+        </p>
+        <form
+    method="GET"
+    class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row gap-3"
+>
+
+    <select
+        name="period"
+        class="px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white"
+        onchange="toggleCustomDates(this)"
+    >
+
+        <option value="all" {% if period == "all" %}selected{% endif %}>
+            All Time
+        </option>
+
+        <option value="month" {% if period == "month" %}selected{% endif %}>
+            This Month
+        </option>
+
+        <option value="last_month" {% if period == "last_month" %}selected{% endif %}>
+            Last Month
+        </option>
+
+        <option value="quarter" {% if period == "quarter" %}selected{% endif %}>
+            This Quarter
+        </option>
+
+        <option value="year" {% if period == "year" %}selected{% endif %}>
+            This Year
+        </option>
+
+        <option value="custom" {% if period == "custom" %}selected{% endif %}>
+            Custom Range
+        </option>
+
+    </select>
+
+
+    <div
+        id="custom-dates"
+        class="{% if period != 'custom' %}hidden{% endif %} flex gap-3"
+    >
+
+        <input
+            type="date"
+            name="start"
+            value="{{ start_date|date:'Y-m-d' }}"
+            class="px-3 py-2.5 border border-slate-300 rounded-lg text-sm"
+        >
+
+        <input
+            type="date"
+            name="end"
+            value="{{ end_date|date:'Y-m-d' }}"
+            class="px-3 py-2.5 border border-slate-300 rounded-lg text-sm"
+        >
+
+    </div>
+
+
+    <button
+        type="submit"
+        class="px-4 py-2.5 bg-slate-900 text-white rounded-lg text-sm font-medium"
+    >
+        Apply
+    </button>
+
+</form>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Money In
+            </p>
+
+            <p class="text-2xl font-bold text-emerald-600 mt-2">
+                ₹{{ income }}
+            </p>
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Money Out
+            </p>
+
+            <p class="text-2xl font-bold text-red-600 mt-2">
+                ₹{{ expenses }}
+            </p>
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Net Cash Flow
+            </p>
+
+            <p class="text-2xl font-bold mt-2">
+                ₹{{ net_cash_flow }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+
+        <div class="p-5 border-b border-slate-200">
+
+            <h2 class="font-semibold">
+                Accounts
+            </h2>
+
+        </div>
+
+
+        <div class="divide-y divide-slate-100">
+
+            {% for account in accounts %}
+
+            <div class="px-5 py-4 flex items-center justify-between">
+
+                <div>
+
+                    <p class="font-medium">
+                        {{ account.name }}
+                    </p>
+
+                    <p class="text-xs text-slate-500 mt-1">
+                        {{ account.get_account_type_display }}
+                    </p>
+
+                </div>
+
+
+                <div class="text-right">
+
+                    <p class="font-semibold">
+                        ₹{{ account.current_balance }}
+                    </p>
+
+                    <a
+                        href="{% url 'account_statement' account.id %}"
+                        class="text-xs text-slate-500 hover:text-slate-900"
+                    >
+                        View statement →
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p class="p-5 text-sm text-slate-500">
+                No accounts found.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleCustomDates(select) {
+
+    const dates = document.getElementById("custom-dates");
+
+    if (select.value === "custom") {
+        dates.classList.remove("hidden");
+    } else {
+        dates.classList.add("hidden");
+    }
+
+}
+
+</script>
+
+{% endblock %}

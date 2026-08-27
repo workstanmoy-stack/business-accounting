@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Receivables — Finance{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <div>
+        <h1 class="text-2xl font-bold">
+            Receivables
+        </h1>
+
+        <p class="text-sm text-slate-500 mt-1">
+            Money your customers still owe your business.
+        </p>
+    </div>
+
+
+    <!-- Summary -->
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Total Outstanding
+            </p>
+
+            <p class="text-2xl font-bold mt-2">
+                ₹{{ total_outstanding }}
+            </p>
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Current
+            </p>
+
+            <p class="text-2xl font-bold text-blue-600 mt-2">
+                ₹{{ current }}
+            </p>
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Overdue
+            </p>
+
+            <p class="text-2xl font-bold text-red-600 mt-2">
+                ₹{{ total_overdue }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Aging -->
+
+    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+
+        <div class="p-5 border-b border-slate-200">
+
+            <h2 class="font-semibold">
+                Receivables Aging
+            </h2>
+
+        </div>
+
+
+        <div class="grid grid-cols-2 md:grid-cols-5 divide-x divide-slate-200">
+
+            <div class="p-5">
+                <p class="text-xs text-slate-500">
+                    Current
+                </p>
+
+                <p class="font-semibold mt-2">
+                    ₹{{ current }}
+                </p>
+            </div>
+
+
+            <div class="p-5">
+                <p class="text-xs text-slate-500">
+                    1–30 Days
+                </p>
+
+                <p class="font-semibold mt-2">
+                    ₹{{ overdue_1_30 }}
+                </p>
+            </div>
+
+
+            <div class="p-5">
+                <p class="text-xs text-slate-500">
+                    31–60 Days
+                </p>
+
+                <p class="font-semibold mt-2">
+                    ₹{{ overdue_31_60 }}
+                </p>
+            </div>
+
+
+            <div class="p-5">
+                <p class="text-xs text-slate-500">
+                    61–90 Days
+                </p>
+
+                <p class="font-semibold mt-2">
+                    ₹{{ overdue_61_90 }}
+                </p>
+            </div>
+
+
+            <div class="p-5">
+                <p class="text-xs text-slate-500">
+                    90+ Days
+                </p>
+
+                <p class="font-semibold text-red-600 mt-2">
+                    ₹{{ overdue_90_plus }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Invoice table -->
+
+    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+
+        <div class="p-5 border-b border-slate-200">
+
+            <h2 class="font-semibold">
+                Outstanding Invoices
+            </h2>
+
+        </div>
+
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm">
+
+                <thead class="bg-slate-50 border-b border-slate-200">
+
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-500">
+
+                        <th class="px-6 py-3">
+                            Invoice
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Customer
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Due Date
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Total
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Paid
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Due
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    {% for invoice in invoices %}
+
+                    <tr class="hover:bg-slate-50">
+
+                        <td class="px-6 py-4">
+
+                            <a
+                                href="{% url 'invoice_detail' invoice.id %}"
+                                class="font-medium hover:underline"
+                            >
+                                {{ invoice.invoice_number }}
+                            </a>
+
+                        </td>
+
+
+                        <td class="px-6 py-4 text-slate-600">
+                            {{ invoice.customer.name }}
+                        </td>
+
+
+                        <td class="px-6 py-4">
+
+                            {% if invoice.is_overdue %}
+
+                                <span class="text-red-600 font-medium">
+                                    {{ invoice.due_date|date:"d M Y" }}
+                                </span>
+
+                                <span class="block text-xs text-red-500 mt-1">
+                                    {{ invoice.days_overdue }} days overdue
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-slate-600">
+                                    {{ invoice.due_date|date:"d M Y" }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="px-6 py-4 text-right">
+                            ₹{{ invoice.subtotal }}
+                        </td>
+
+
+                        <td class="px-6 py-4 text-right text-emerald-600">
+                            ₹{{ invoice.amount_paid }}
+                        </td>
+
+
+                        <td class="px-6 py-4 text-right font-semibold text-red-600">
+                            ₹{{ invoice.amount_due }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="px-6 py-12 text-center text-sm text-slate-500"
+                        >
+                            No outstanding invoices.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

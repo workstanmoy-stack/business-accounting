@@ -1,0 +1,122 @@
+from django.urls import path
+
+from . import views
+
+
+urlpatterns = [
+    # Transactions
+    path(
+        "transactions/",
+        views.transaction_list,
+        name="transaction_list",
+    ),
+    path(
+        "transactions/new/",
+        views.create_transaction,
+        name="create_transaction",
+    ),
+    path(
+        "transactions/<int:transaction_id>/edit/",
+        views.edit_transaction,
+        name="edit_transaction",
+    ),
+    path(
+        "transactions/<int:transaction_id>/delete/",
+        views.delete_transaction,
+        name="delete_transaction",
+    ),
+    # Categories
+    path(
+        "categories/",
+        views.category_list,
+        name="category_list",
+    ),
+    path(
+        "categories/new/",
+        views.create_category,
+        name="create_category",
+    ),
+    path(
+        "categories/<int:category_id>/edit/",
+        views.edit_category,
+        name="edit_category",
+    ),
+    path(
+        "categories/<int:category_id>/delete/",
+        views.delete_category,
+        name="delete_category",
+    ),
+    # Accounts
+    path(
+        "accounts/",
+        views.account_list,
+        name="account_list",
+    ),
+    path(
+        "accounts/new/",
+        views.create_account,
+        name="create_account",
+    ),
+    path(
+        "accounts/<int:account_id>/edit/",
+        views.edit_account,
+        name="edit_account",
+    ),
+    path(
+        "accounts/<int:account_id>/delete/",
+        views.delete_account,
+        name="delete_account",
+    ),
+    path(
+        "accounts/<int:account_id>/statement/",
+        views.account_statement,
+        name="account_statement",
+    ),
+    # Expenses
+    path(
+        "expenses/",
+        views.expense_list,
+        name="expense_list",
+    ),
+    path(
+        "expenses/new/",
+        views.create_expense,
+        name="create_expense",
+    ),
+    path(
+        "expenses/<int:expense_id>/edit/",
+        views.edit_expense,
+        name="edit_expense",
+    ),
+    path(
+        "expenses/<int:expense_id>/delete/",
+        views.delete_expense,
+        name="delete_expense",
+    ),
+    path(
+        "expenses/<int:expense_id>/payment/",
+        views.record_expense_payment,
+        name="record_expense_payment",
+    ),
+    # Reports
+    path(
+        "reports/profit-loss/",
+        views.profit_loss,
+        name="profit_loss",
+    ),
+    path(
+        "reports/cash-flow/",
+        views.cash_flow,
+        name="cash_flow",
+    ),
+    path(
+        "reports/outstanding-expenses/",
+        views.outstanding_expenses,
+        name="outstanding_expenses",
+    ),
+    path(
+        "reports/receivables/",
+        views.receivables,
+        name="receivables",
+    ),
+]

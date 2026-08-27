@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Profit & Loss — Finance{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <div>
+        <h1 class="text-2xl font-bold">
+            Profit & Loss
+        </h1>
+
+        <p class="text-sm text-slate-500 mt-1">
+            Overview of business income, expenses and profit.
+        </p>
+    </div>
+
+    <form
+    method="GET"
+    class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row gap-3"
+>
+
+    <select
+        name="period"
+        class="px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white"
+        onchange="toggleCustomDates(this)"
+    >
+
+        <option value="all" {% if period == "all" %}selected{% endif %}>
+            All Time
+        </option>
+
+        <option value="month" {% if period == "month" %}selected{% endif %}>
+            This Month
+        </option>
+
+        <option value="last_month" {% if period == "last_month" %}selected{% endif %}>
+            Last Month
+        </option>
+
+        <option value="quarter" {% if period == "quarter" %}selected{% endif %}>
+            This Quarter
+        </option>
+
+        <option value="year" {% if period == "year" %}selected{% endif %}>
+            This Year
+        </option>
+
+        <option value="custom" {% if period == "custom" %}selected{% endif %}>
+            Custom Range
+        </option>
+
+    </select>
+
+
+    <div
+        id="custom-dates"
+        class="{% if period != 'custom' %}hidden{% endif %} flex gap-3"
+    >
+
+        <input
+            type="date"
+            name="start"
+            value="{{ start_date|date:'Y-m-d' }}"
+            class="px-3 py-2.5 border border-slate-300 rounded-lg text-sm"
+        >
+
+        <input
+            type="date"
+            name="end"
+            value="{{ end_date|date:'Y-m-d' }}"
+            class="px-3 py-2.5 border border-slate-300 rounded-lg text-sm"
+        >
+
+    </div>
+
+
+    <button
+        type="submit"
+        class="px-4 py-2.5 bg-slate-900 text-white rounded-lg text-sm font-medium"
+    >
+        Apply
+    </button>
+
+</form>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Income
+            </p>
+
+            <p class="text-2xl font-bold text-emerald-600 mt-2">
+                ₹{{ income }}
+            </p>
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Expenses
+            </p>
+
+            <p class="text-2xl font-bold text-red-600 mt-2">
+                ₹{{ expenses }}
+            </p>
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <p class="text-sm text-slate-500">
+                Net Profit
+            </p>
+
+            <p class="text-2xl font-bold mt-2">
+                ₹{{ profit }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+
+            <div class="p-5 border-b border-slate-200">
+                <h2 class="font-semibold">
+                    Income by Category
+                </h2>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+
+                {% for item in income_by_category %}
+
+                <div class="px-5 py-4 flex justify-between">
+
+                    <span class="text-sm">
+                        {{ item.category__name }}
+                    </span>
+
+                    <span class="font-medium text-emerald-600">
+                        ₹{{ item.total }}
+                    </span>
+
+                </div>
+
+                {% empty %}
+
+                <p class="p-5 text-sm text-slate-500">
+                    No income recorded.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+
+            <div class="p-5 border-b border-slate-200">
+                <h2 class="font-semibold">
+                    Expenses by Category
+                </h2>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+
+                {% for item in expenses_by_category %}
+
+                <div class="px-5 py-4 flex justify-between">
+
+                    <span class="text-sm">
+                        {{ item.category__name }}
+                    </span>
+
+                    <span class="font-medium text-red-600">
+                        ₹{{ item.total }}
+                    </span>
+
+                </div>
+
+                {% empty %}
+
+                <p class="p-5 text-sm text-slate-500">
+                    No expenses recorded.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleCustomDates(select) {
+
+    const dates = document.getElementById("custom-dates");
+
+    if (select.value === "custom") {
+        dates.classList.remove("hidden");
+    } else {
+        dates.classList.add("hidden");
+    }
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}{{ account.name }} — Statement{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <div>
+
+        <a
+            href="{% url 'account_list' %}"
+            class="text-sm text-slate-500 hover:text-slate-900"
+        >
+            ← Back to accounts
+        </a>
+
+        <h1 class="text-2xl font-bold mt-4">
+            {{ account.name }}
+        </h1>
+
+        <p class="text-sm text-slate-500 mt-1">
+            Account statement
+        </p>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+
+            <p class="text-sm text-slate-500">
+                Opening Balance
+            </p>
+
+            <p class="text-2xl font-bold mt-2">
+                ₹{{ opening_balance }}
+            </p>
+
+        </div>
+
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+
+            <p class="text-sm text-slate-500">
+                Current Balance
+            </p>
+
+            <p class="text-2xl font-bold mt-2">
+                ₹{{ current_balance }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm">
+
+                <thead class="bg-slate-50 border-b border-slate-200">
+
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-500">
+
+                        <th class="px-6 py-3">
+                            Date
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Description
+                        </th>
+
+                        <th class="px-6 py-3">
+                            Category
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Income
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Expense
+                        </th>
+
+                        <th class="px-6 py-3 text-right">
+                            Balance
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    {% for row in statement %}
+
+                    <tr class="hover:bg-slate-50">
+
+                        <td class="px-6 py-4 text-slate-500">
+                            {{ row.transaction.date|date:"d M Y" }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {{ row.transaction.description }}
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-500">
+                            {{ row.transaction.category.name }}
+                        </td>
+
+
+                        <td class="px-6 py-4 text-right text-emerald-600 font-medium">
+
+                            {% if row.transaction.transaction_type == "income" %}
+                                ₹{{ row.transaction.amount }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="px-6 py-4 text-right text-red-600 font-medium">
+
+                            {% if row.transaction.transaction_type == "expense" %}
+                                ₹{{ row.transaction.amount }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="px-6 py-4 text-right font-semibold">
+                            ₹{{ row.balance }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="px-6 py-12 text-center text-sm text-slate-500"
+                        >
+                            No transactions for this account.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

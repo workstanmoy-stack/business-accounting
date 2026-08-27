@@ -1,0 +1,335 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Finance{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "system-ui", "sans-serif"],
+                    }
+                }
+            }
+        }
+
+    </script>
+
+    <style>
+
+        .form-input {
+            width: 100%;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid rgb(203 213 225);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: rgb(15 23 42);
+            box-shadow: 0 0 0 2px rgb(15 23 42 / 0.1);
+        }
+
+    </style>
+
+</head>
+
+
+<body class="bg-slate-50 text-slate-900">
+
+
+<div class="min-h-screen flex">
+
+
+    <!-- Sidebar -->
+
+    <aside class="w-64 bg-white border-r border-slate-200 hidden lg:flex flex-col">
+
+
+        <!-- Logo -->
+
+        <div class="h-16 px-6 flex items-center border-b border-slate-200">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold">
+                    F
+                </div>
+
+                <div>
+
+                    <h1 class="font-semibold">
+                        Finance
+                    </h1>
+
+                    <p class="text-xs text-slate-500">
+                        Business Accounting
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="p-4 space-y-1">
+
+
+            <!-- Overview -->
+
+            <p class="px-3 pt-2 pb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Overview
+            </p>
+
+
+            <a
+                href="{% url 'dashboard' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>▦</span>
+                Dashboard
+            </a>
+
+
+            <!-- Finance -->
+
+            <p class="px-3 pt-6 pb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Finance
+            </p>
+
+            <a
+    href="{% url 'category_list' %}"
+    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+>
+    <span>◈</span>
+    Categories
+</a>
+
+
+            <a
+                href="{% url 'transaction_list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>↔</span>
+                Transactions
+            </a>
+
+
+            <a
+                href="{% url 'expense_list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>↓</span>
+                Expenses
+            </a>
+
+
+            <a
+                href="{% url 'transaction_list' %}?type=income"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>↑</span>
+                Income
+            </a>
+
+
+            <a
+                href="{% url 'account_list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>▣</span>
+                Accounts
+            </a>
+
+
+            <!-- Sales -->
+
+            <p class="px-3 pt-6 pb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Sales
+            </p>
+
+
+            <a
+                href="{% url 'invoice_list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>▤</span>
+                Invoices
+            </a>
+
+
+            <a
+                href="{% url 'customer_list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>♙</span>
+                Customers
+            </a>
+
+
+            <!-- Purchases -->
+
+            <p class="px-3 pt-6 pb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Purchases
+            </p>
+
+
+            <a
+                href="{% url 'vendor_list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>♙</span>
+                Vendors
+            </a>
+
+
+            <!-- Reports -->
+
+            <p class="px-3 pt-6 pb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Reports
+            </p>
+
+
+            <a
+                href="{% url 'profit_loss' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>◒</span>
+                Profit & Loss
+            </a>
+
+
+            <a
+                href="{% url 'cash_flow' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>↕</span>
+                Cash Flow
+            </a>
+
+
+            <a
+                href="{% url 'outstanding_expenses' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+            >
+                <span>!</span>
+                Outstanding
+            </a>
+            <a
+    href="{% url 'receivables' %}"
+    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100"
+>
+    <span>₹</span>
+    Receivables
+</a>
+
+
+        </nav>
+
+
+        <!-- User -->
+
+        <div class="mt-auto p-4 border-t border-slate-200">
+
+            <div class="flex items-center gap-3 px-3 py-2">
+
+                <div class="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center text-sm font-semibold">
+                    A
+                </div>
+
+                <div class="flex-1 min-w-0">
+
+                    <p class="text-sm font-medium truncate">
+                        Admin
+                    </p>
+
+                    <p class="text-xs text-slate-500 truncate">
+                        Business Owner
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="flex-1 min-w-0">
+
+
+        <!-- Topbar -->
+
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6">
+
+            <div>
+
+                <p class="text-sm text-slate-500">
+                    Business Overview
+                </p>
+
+            </div>
+
+
+            <div class="flex items-center gap-3">
+
+                <button
+                    class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
+                >
+                    Notifications
+                </button>
+
+
+                <a
+                    href="{% url 'create_transaction' %}"
+                    class="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800"
+                >
+                    + New Transaction
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+
+        <div class="p-6 lg:p-8 max-w-7xl mx-auto">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

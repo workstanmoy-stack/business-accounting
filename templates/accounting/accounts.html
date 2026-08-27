@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Accounts — Finance{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Header -->
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div>
+
+            <h1 class="text-2xl font-bold tracking-tight">
+                Accounts
+            </h1>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Manage your cash, bank and credit accounts.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'create_account' %}"
+            class="inline-flex items-center justify-center px-4 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800"
+        >
+            + Add Account
+        </a>
+
+    </div>
+
+
+    <!-- Accounts -->
+
+    {% if accounts %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+            {% for account in accounts %}
+
+                <div class="bg-white border border-slate-200 rounded-xl p-6">
+
+                    <!-- Account Header -->
+
+                    <div class="flex items-start justify-between">
+
+                        <div>
+
+                            <p class="text-sm text-slate-500">
+                                {{ account.get_account_type_display }}
+                            </p>
+
+                            <h2 class="text-lg font-semibold mt-1">
+                                {{ account.name }}
+                            </h2>
+
+                        </div>
+
+
+                        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+                            ₹
+                        </div>
+
+                    </div>
+
+
+                    <!-- Balance -->
+
+                    <div class="mt-8">
+
+                        <p class="text-xs text-slate-500 uppercase tracking-wide">
+                            Current Balance
+                        </p>
+
+                        <p class="text-2xl font-bold mt-1">
+                            ₹{{ account.current_balance }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Footer -->
+
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+
+    <div class="flex items-center justify-between">
+
+        <p class="text-sm text-slate-500">
+            {{ account.transactions.count }}
+            transaction{{ account.transactions.count|pluralize }}
+        </p>
+
+        <a
+            href="{% url 'account_statement' account.id %}"
+            class="text-sm font-medium text-slate-700 hover:text-slate-900"
+        >
+            Statement →
+        </a>
+
+    </div>
+
+
+    <div class="flex items-center gap-4 mt-4">
+
+        <a
+            href="{% url 'edit_account' account.id %}"
+            class="text-sm font-medium text-slate-600 hover:text-slate-900"
+        >
+            Edit
+        </a>
+
+        <a
+            href="{% url 'delete_account' account.id %}"
+            class="text-sm font-medium text-red-600 hover:text-red-700"
+        >
+            Delete
+        </a>
+
+    </div>
+
+</div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <!-- Empty State -->
+
+        <div class="bg-white border border-slate-200 rounded-xl py-16 text-center">
+
+            <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center">
+                ₹
+            </div>
+
+            <h3 class="font-semibold mt-4">
+                No accounts yet
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Add your first bank or cash account.
+            </p>
+
+            <a
+                href="{% url 'create_account' %}"
+                class="inline-block mt-5 px-4 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800"
+            >
+                + Add Account
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

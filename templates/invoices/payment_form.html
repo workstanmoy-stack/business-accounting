@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Record Payment — Finance{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+
+    <div class="mb-8">
+
+        <a
+            href="{% url 'invoice_detail' invoice.id %}"
+            class="text-sm text-slate-500 hover:text-slate-900"
+        >
+            ← Back to invoice
+        </a>
+
+        <h1 class="text-2xl font-bold mt-4">
+            Record Payment
+        </h1>
+
+        <p class="text-sm text-slate-500 mt-1">
+            {{ invoice.invoice_number }} · {{ invoice.customer.name }}
+        </p>
+
+    </div>
+
+
+    <!-- Invoice summary -->
+
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+
+        <div class="flex justify-between text-sm">
+
+            <span class="text-slate-500">
+                Invoice total
+            </span>
+
+            <span class="font-medium">
+                ₹{{ invoice.subtotal }}
+            </span>
+
+        </div>
+
+        <div class="flex justify-between text-sm mt-2">
+
+            <span class="text-slate-500">
+                Already paid
+            </span>
+
+            <span class="font-medium text-emerald-600">
+                ₹{{ invoice.amount_paid }}
+            </span>
+
+        </div>
+
+        <div class="flex justify-between border-t border-slate-200 mt-3 pt-3">
+
+            <span class="font-semibold">
+                Amount due
+            </span>
+
+            <span class="font-bold">
+                ₹{{ invoice.amount_due }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Form -->
+
+    <div class="bg-white border border-slate-200 rounded-xl">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="p-6 space-y-5">
+
+                {% for field in form %}
+
+                <div>
+
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+
+                    <div class="text-sm text-red-600 mt-1">
+                        {{ field.errors }}
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
+
+                <a
+                    href="{% url 'invoice_detail' invoice.id %}"
+                    class="px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-200 rounded-lg"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="px-4 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800"
+                >
+                    Record Payment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
